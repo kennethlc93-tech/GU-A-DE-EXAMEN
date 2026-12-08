@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Guías de Examen — Profe Kenneth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Barra superior persistente -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mini" id="btn-home" title="Ir al inicio del portal">
+        <span id="topbar-brand-badge" class="brand-badge">PK</span>
+        <div>
+          <div id="topbar-brand-title" class="brand-title">Portal Profe Kenneth</div>
+          <div id="topbar-subtitle" class="brand-sub">Portal de Guías de Examen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-nova-intro" class="btn btn-nova-pill hidden" type="button">
+        <span class="nova-dot"></span>
+        Presentación de Nova
+      </button>
+
+      <button id="btn-open-shop" class="btn btn-shop-pill hidden" type="button">
+        <span>🛍️ Tiendita de Nova</span>
+      </button>
+
+      <div id="coin-pill" class="coin-pill hidden" title="Monedas acumuladas">
+        <span class="coin-icon">🪙</span>
+        <span id="coin-count">0</span>
+        <span id="coin-label-top" class="coin-label">monedas</span>
+      </div>
+
+      <button id="btn-switch-user" class="btn btn-ghost-sm hidden" type="button" title="Cambiar alumno o sección">
+        Cambiar acceso
+      </button>
+
+      <button id="btn-admin-portal" class="btn btn-admin-pill" type="button" title="Acceso exclusivo para el maestro Kenneth">
+        🛠️ Portal del Administrador
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VISTA 1: IDENTIFICACIÓN DEL ALUMNO -->
+    <section id="view-name" class="view active">
+      <div class="welcome-card card">
+        <div class="welcome-grid">
+          <div class="welcome-content">
+            <span class="pill-tag">✨ Portal Interactivo de Estudio</span>
+            <h1>¡Hola! Bienvenido al Portal de Guías de Examen</h1>
+            <p class="lead">
+              Aquí podrás repasar tus guías de estudio, aprender de cada respuesta y ganar monedas para vestir a <strong>Nova</strong>, el asistente del maestro Kenneth.
+            </p>
+
+            <form id="form-name" class="name-form">
+              <label for="input-student-name" class="field-label">
+                Primero identifícate: ¿cómo te llamas?
+              </label>
+              <div class="input-row">
+                <input
+                  id="input-student-name"
+                  type="text"
+                  placeholder="Escribe tu nombre completo o nombre y apellido..."
+                  autocomplete="name"
+                  required
+                  maxlength="50"
+                />
+                <button type="submit" class="btn btn-primary btn-lg">
+                  Continuar →
+                </button>
+              </div>
+              <p id="name-error" class="error-text hidden">Por favor escribe tu nombre para comenzar.</p>
+            </form>
+
+            <div class="welcome-actions">
+              <button id="btn-welcome-nova" type="button" class="btn btn-outline">
+                🤖 Conoce a Nova (Presentación)
+              </button>
+            </div>
+          </div>
+
+          <div class="welcome-nova-box">
+            <div id="welcome-nova-avatar" class="nova-stage nova-float nova-avatar-slot"></div>
+            <div id="welcome-nova-bubble" class="speech-bubble">
+              ¡Hola! Soy <strong>Nova</strong>, el asistente del profe Kenneth. ¡Dime tu nombre y empecemos a estudiar!
+            </div>
+            <div class="nova-controls">
+              <button type="button" class="btn btn-nova-act js-nova-wave">👋 Saludar</button>
+              <button type="button" class="btn btn-nova-act js-nova-celebrate">🎉 Festejar</button>
+              <button type="button" class="btn btn-nova-act js-nova-toggle">👻 Desaparecer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: SELECCIÓN DE ESCUELA / SECCIÓN CON CONTRASEÑA -->
+    <section id="view-sections" class="view">
+      <div class="section-header">
+        <div>
+          <span class="pill-tag">Paso 2 de 2</span>
+          <h2>¡Hola, <span class="student-name-span">Alumno</span>! Elige tu sección</h2>
+          <p class="muted">Selecciona a qué grupo perteneces e ingresa la contraseña que te dio el maestro Kenneth.</p>
+        </div>
+        <button id="btn-back-to-name" class="btn btn-ghost" type="button">← Cambiar nombre</button>
+      </div>
+
+      <div class="schools-grid">
+        <!-- Opción 1: Alumno particular -->
+        <article class="school-card card card-particular" data-school="particular">
+          <div class="school-icon bg-amber">🎓</div>
+          <h3>Alumno Particular del Profe Kenneth</h3>
+          <p>Clases y asesorías personalizadas con el maestro Kenneth.</p>
+          <span class="status-badge badge-soon">Sección en preparación</span>
+          <button type="button" class="btn btn-secondary btn-select-school" data-school="particular">
+            Ingresar con contraseña
+          </button>
+        </article>
+
+        <!-- Opción 2: Secundaria N° 5 -->
+        <article class="school-card card card-pruneda" data-school="pruneda">
+          <div class="school-logo-wrap pruneda-card-logo">
+            <img src="assets/logo-pruneda.png" alt="Escudo Esc. Sec. No. 5 Francisco Pruneda Alanís" class="school-logo-img" />
+          </div>
+          <h3>Escuela Secundaria N° 5 "Francisco Pruneda Alanís"</h3>
+          <p>Guías interactivas de <strong>Español 2°</strong>, <strong>Historia 2°</strong> y <strong>Español 3°</strong>.</p>
+          <span class="status-badge badge-ready">3 guías disponibles</span>
+          <button type="button" class="btn btn-primary btn-select-school" data-school="pruneda" style="background:linear-gradient(135deg,#15803d,#166534);">
+            Ingresar con contraseña
+          </button>
+        </article>
+
+        <!-- Opción 3: Instituto Sekkan -->
+        <article class="school-card card card-sekkan" data-school="sekkan">
+          <div class="school-logo-wrap sekkan-card-logo">
+            <img src="assets/logo-sekkan.png" alt="Logo Instituto Sekkan" class="school-logo-img" />
+          </div>
+          <h3>Instituto Sekkan</h3>
+          <p>Espacio de ciencias: <strong>Biología</strong>, <strong>Física</strong> y <strong>Química</strong>.</p>
+          <span class="status-badge badge-info">Formato listo · Guías próximamente</span>
+          <button type="button" class="btn btn-primary btn-select-school" data-school="sekkan" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a);">
+            Ingresar con contraseña
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISTA 3: DASHBOARD DE LA ESCUELA SELECCIONADA -->
+    <section id="view-dashboard" class="view">
+      <div class="dashboard-hero card">
+        <div class="hero-left">
+          <div class="dash-school-brand">
+            <div id="dash-school-logo" class="dash-school-logo hidden"></div>
+            <div>
+              <span id="dash-school-tag" class="pill-tag">Escuela</span>
+              <h2 id="dash-title">Materias disponibles</h2>
+            </div>
+          </div>
+          <p id="dash-desc" class="muted">Selecciona una materia para comenzar tu guía de examen interactiva.</p>
+          <div class="hero-actions">
+            <button id="btn-dash-shop" class="btn btn-primary" type="button">
+              🛍️ Ir a la Tiendita de Nova
+            </button>
+            <button id="btn-dash-nova" class="btn btn-outline" type="button">
+              🤖 Presentación de Nova
+            </button>
+            <button id="btn-dash-change-school" class="btn btn-ghost" type="button">
+              Cambiar de sección
+            </button>
+          </div>
+        </div>
+        <div class="hero-nova">
+          <div id="dash-nova-avatar" class="nova-stage nova-float nova-avatar-slot"></div>
+          <div class="mini-status">
+            <strong>Nova</strong> · <span id="dash-nova-mood">¡Listo para estudiar!</span>
+          </div>
+          <div class="nova-controls">
+            <button type="button" class="btn btn-nova-act js-nova-wave">👋 Saludar</button>
+            <button type="button" class="btn btn-nova-act js-nova-celebrate">🎉 Festejar</button>
+            <button type="button" class="btn btn-nova-act js-nova-toggle">👻 Desaparecer</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="subjects-grid" class="subjects-grid"></div>
+    </section>
+
+    <!-- VISTA 4: GUÍA DE EXAMEN INTERACTIVA -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar card">
+        <div class="quiz-meta">
+          <button id="btn-exit-quiz" class="btn btn-ghost-sm" type="button">← Volver a materias</button>
+          <div>
+            <span id="quiz-subject-badge" class="pill-tag">Materia</span>
+            <h2 id="quiz-title">Título del Examen</h2>
+          </div>
+        </div>
+        <div class="quiz-stats">
+          <div class="stat-box">
+            <span class="stat-label">Progreso</span>
+            <strong id="quiz-progress-text">1 / 15</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Aciertos</span>
+            <strong id="quiz-hits-text">0</strong>
+          </div>
+          <div class="stat-box stat-coins">
+            <span class="stat-label">Ganado aquí</span>
+            <strong id="quiz-coins-text">+0 🪙</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="quiz-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Panel izquierdo: Lectura de contexto -->
+        <aside class="reading-panel card">
+          <div class="reading-header">
+            <h3>📖 Lectura de contexto</h3>
+            <button id="btn-toggle-reading" class="btn btn-ghost-sm mobile-only" type="button">
+              Ocultar / Mostrar
+            </button>
+          </div>
+          <div id="reading-body" class="reading-body">
+            <h4 id="reading-title"></h4>
+            <div id="reading-content"></div>
+          </div>
+        </aside>
+
+        <!-- Panel derecho: Pregunta actual o Resultado final -->
+        <div class="question-panel">
+          <div id="question-card" class="card">
+            <div class="q-header">
+              <span id="q-section-tag" class="q-section-tag">Sección</span>
+              <span id="q-points-tag" class="q-points-tag">+10 monedas por acierto</span>
+            </div>
+
+            <h3 id="q-text" class="q-text"></h3>
+
+            <div id="q-options" class="q-options"></div>
+
+            <!-- Caja especial para Preguntas Abiertas (11-15): Opción de Respuesta Sugerida -->
+            <div id="suggested-answer-box" class="suggested-box hidden">
+              <button id="btn-toggle-suggested" type="button" class="btn btn-suggested">
+                💡 Ver "Respuesta sugerida" para escribir en tu examen
+              </button>
+              <div id="suggested-content" class="suggested-content hidden">
+                <div class="suggested-label">✍️ Ejemplo de lo que puedes escribir en tu examen:</div>
+                <p id="suggested-text"></p>
+              </div>
+            </div>
+
+            <!-- Retroalimentación inmediata -->
+            <div id="q-feedback" class="feedback-box hidden">
+              <div id="feedback-title" class="feedback-title"></div>
+              <p id="feedback-detail"></p>
+              <p id="feedback-correct-answer" class="feedback-correct hidden"></p>
+            </div>
+
+            <div class="q-footer">
+              <button id="btn-next-question" class="btn btn-primary btn-lg hidden" type="button">
+                Siguiente pregunta →
+              </button>
+            </div>
+          </div>
+
+          <!-- Pantalla final de resultados + Nova + Tips para sacar 10 -->
+          <div id="quiz-summary" class="card hidden">
+            <div class="summary-header">
+              <div class="summary-score-circle">
+                <span id="summary-score-num">0/15</span>
+                <small id="summary-points-num">0 / 100 pts</small>
+              </div>
+              <div>
+                <span class="pill-tag">🎉 ¡Guía completada!</span>
+                <h2>Resultados de <span class="student-name-span">Alumno</span></h2>
+                <p id="summary-headline" class="muted"></p>
+                <div class="summary-coins-earned">
+                  Ganaste <strong id="summary-coins-earned">0</strong> monedas 🪙 en esta guía
+                </div>
+              </div>
+            </div>
+
+            <!-- Consejo personalizado de Nova -->
+            <div class="nova-advice-card">
+              <div id="summary-nova-avatar" class="nova-stage-sm"></div>
+              <div class="nova-advice-body">
+                <h4>🤖 Consejo de Nova sobre tus respuestas</h4>
+                <p id="nova-advice-intro"></p>
+                <ul id="nova-mistakes-list" class="mistakes-list"></ul>
+              </div>
+            </div>
+
+            <!-- Tips para sacar un 10 -->
+            <div class="tips-card">
+              <h4>🏆 Tips para sacar un 10 en tu examen</h4>
+              <ul id="summary-tips-list" class="tips-list"></ul>
+            </div>
+
+            <div class="summary-actions">
+              <button id="btn-summary-shop" class="btn btn-primary" type="button">
+                🛍️ Gastar monedas en la Tiendita de Nova
+              </button>
+              <button id="btn-retry-quiz" class="btn btn-outline" type="button">
+                🔄 Volver a contestar esta guía
+              </button>
+              <button id="btn-summary-back" class="btn btn-ghost" type="button">
+                ← Volver a materias
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: TIENDITA DE NOVA -->
+    <section id="view-shop" class="view">
+      <div class="shop-header card">
+        <div>
+          <span class="pill-tag">✨ Personaliza a tu asistente</span>
+          <h2>Tiendita de Nova</h2>
+          <p class="muted">
+            Cambia el color de Nova <strong>gratis</strong> o usa tus monedas (ropa y accesorios desde <strong>50 monedas</strong>) para vestirlo como quieras.
+          </p>
+        </div>
+        <div class="shop-header-actions">
+          <div class="coin-pill big">
+            <span class="coin-icon">🪙</span>
+            <span id="shop-coin-count">0</span>
+            <span id="shop-coin-label" class="coin-label">monedas disponibles</span>
+          </div>
+          <button id="btn-exit-shop" class="btn btn-ghost" type="button">← Volver</button>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <!-- Vista previa en vivo de Nova -->
+        <aside class="shop-preview card">
+          <div class="preview-header">
+            <h3>Vista previa de Nova</h3>
+            <button id="btn-shop-nova-intro" class="btn btn-ghost-sm" type="button">
+              🔊 Presentarse
+            </button>
+          </div>
+
+          <div class="preview-stage">
+            <div id="shop-nova-avatar" class="nova-stage-lg nova-float nova-avatar-slot"></div>
+          </div>
+
+          <div class="preview-bubble" id="shop-nova-bubble">
+            ¡Elige un color gratis o pruébate una camiseta hecha a mi medida!
+          </div>
+
+          <div class="nova-controls">
+            <button type="button" class="btn btn-nova-act js-nova-wave">👋 Saludar</button>
+            <button type="button" class="btn btn-nova-act js-nova-celebrate">🎉 Festejar</button>
+            <button type="button" class="btn btn-nova-act js-nova-toggle">👻 Desaparecer</button>
+          </div>
+
+          <div class="equipped-summary">
+            <h4>Prendas equipadas</h4>
+            <div id="equipped-tags" class="equipped-tags"></div>
+            <button id="btn-reset-outfit" class="btn btn-ghost-sm" type="button">
+              Quitar ropa y accesorios
+            </button>
+          </div>
+        </aside>
+
+        <!-- Catálogo de colores gratis y ropa -->
+        <div class="shop-catalog card">
+          <div id="shop-tabs" class="shop-tabs"></div>
+          <div id="shop-items-grid" class="shop-items-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE CONTRASEÑA DE SECCIÓN -->
+  <div id="modal-password" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card card">
+      <button id="btn-close-pw-modal" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+      <div id="pw-modal-visual" class="modal-icon">🔐</div>
+      <h3 id="pw-modal-title">Acceso a sección</h3>
+      <p id="pw-modal-desc" class="muted">Escribe la contraseña para entrar.</p>
+
+      <form id="form-password" class="pw-form">
+        <input
+          id="input-password"
+          type="password"
+          placeholder="Escribe la contraseña..."
+          autocomplete="off"
+          required
+        />
+        <p id="pw-error" class="error-text hidden">Contraseña incorrecta. Verifica con el maestro Kenneth.</p>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-pw" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Entrar →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE PRESENTACIÓN DE NOVA -->
+  <div id="modal-nova-intro" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card card modal-nova-card">
+      <button id="btn-close-nova-modal" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+      <div id="modal-nova-avatar" class="nova-stage nova-float"></div>
+      <span class="pill-tag">🤖 Asistente Virtual</span>
+      <h3>¡Hola! Soy Nova</h3>
+      <p id="nova-intro-message" class="nova-intro-text"></p>
+      <div class="nova-intro-features">
+        <div class="feat">🪙 <strong>+10 monedas</strong> por cada acierto en tus guías</div>
+        <div class="feat">💡 <strong>Consejos personalizados</strong> según lo que fallaste</div>
+        <div class="feat">👕 <strong>Tiendita</strong> con colores gratis y ropa a la medida</div>
+      </div>
+      <button id="btn-ok-nova-modal" class="btn btn-primary btn-lg" type="button">
+        ¡Entendido, gracias Nova!
+      </button>
+    </div>
+  </div>
+
+  <!-- VENTANA DEL PORTAL DEL ADMINISTRADOR (PROFE KENNETH) -->
+  <div id="modal-admin-panel" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card card modal-admin-wide">
+      <button id="btn-close-admin-panel" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+
+      <div class="admin-head">
+        <div>
+          <span class="pill-tag" style="background:#fef3c7;color:#92400e;">👑 Modo Profe Activado</span>
+          <h2>Portal del Administrador — Profe Kenneth</h2>
+          <p class="muted" style="margin-bottom:0;">
+            Tienes <strong>dinero infinito (🪙 ∞)</strong>, acceso directo a todas las escuelas y la guía completa de respuestas correctas.
+          </p>
+        </div>
+        <button id="btn-admin-logout" class="btn btn-ghost-sm" type="button" style="color:#dc2626;border-color:#fecaca;">
+          Cerrar Modo Profe
+        </button>
+      </div>
+
+      <!-- Controles rápidos del Administrador -->
+      <div class="admin-controls-grid">
+        <div class="admin-control-card">
+          <h4>🪙 Dinero y Tienda</h4>
+          <p class="muted">Tus monedas son <strong>ilimitadas (∞)</strong> en la Tiendita de Nova.</p>
+          <div class="admin-btn-row">
+            <button id="btn-admin-unlock-all" type="button" class="btn btn-primary">
+              🎁 Desbloquear toda la ropa
+            </button>
+            <button id="btn-admin-go-shop" type="button" class="btn btn-outline">
+              🛍️ Abrir Tiendita
+            </button>
+          </div>
+          <p id="admin-unlock-msg" class="admin-feedback hidden"></p>
+        </div>
+
+        <div class="admin-control-card">
+          <h4>👁️ Ayuda visual en exámenes</h4>
+          <p class="muted">Resalta la respuesta correcta automáticamente mientras resuelves cualquier guía.</p>
+          <label class="admin-switch">
+            <input id="chk-admin-show-answers" type="checkbox" checked />
+            <span>Marcar respuestas correctas en vivo durante el examen</span>
+          </label>
+        </div>
+
+        <div class="admin-control-card">
+          <h4>🔑 Entrar directo a secciones</h4>
+          <p class="muted" id="admin-passwords-hint">Contraseñas protegidas</p>
+          <div class="admin-btn-row">
+            <button type="button" class="btn btn-ghost-sm btn-admin-jump" data-school="pruneda">Sec. N° 5 Pruneda</button>
+            <button type="button" class="btn btn-ghost-sm btn-admin-jump" data-school="sekkan">Instituto Sekkan</button>
+            <button type="button" class="btn btn-ghost-sm btn-admin-jump" data-school="particular">Particulares</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clave completa de respuestas correctas -->
+      <div class="admin-answer-key">
+        <div class="admin-key-header">
+          <h3>📋 Clave de Respuestas Correctas y Respuestas Sugeridas</h3>
+          <div id="admin-subject-tabs" class="shop-tabs" style="margin-bottom:0;border-bottom:none;padding-bottom:0;"></div>
+        </div>
+        <div id="admin-answers-list" class="admin-answers-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="nova-svg.js"></script>
+  <script src="exams-data.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Capa de protección con contraseña (Universal.1) para el Portal del Administrador -->
+  <script>
+    (function () {
+      const ADMIN_PASS = "Universal.1";
+      let adminUnlocked = false;
+      let waitingForAdminAuth = false;
+
+      const btnAdminPortal = document.getElementById("btn-admin-portal");
+      const modalAdminPanel = document.getElementById("modal-admin-panel");
+      const btnAdminLogout = document.getElementById("btn-admin-logout");
+
+      const modalPassword = document.getElementById("modal-password");
+      const formPassword = document.getElementById("form-password");
+      const inputPassword = document.getElementById("input-password");
+      const pwError = document.getElementById("pw-error");
+      const pwModalTitle = document.getElementById("pw-modal-title");
+      const pwModalDesc = document.getElementById("pw-modal-desc");
+      const pwModalVisual = document.getElementById("pw-modal-visual");
+      const btnCancelPw = document.getElementById("btn-cancel-pw");
+      const btnClosePwModal = document.getElementById("btn-close-pw-modal");
+
+      function resetAdminAuthFlag() {
+        waitingForAdminAuth = false;
+      }
+
+      if (btnCancelPw) btnCancelPw.addEventListener("click", resetAdminAuthFlag);
+      if (btnClosePwModal) btnClosePwModal.addEventListener("click", resetAdminAuthFlag);
+
+      // Interceptar en fase de captura el clic en "Portal del Administrador"
+      if (btnAdminPortal) {
+        btnAdminPortal.addEventListener("click", function (e) {
+          if (adminUnlocked) return; // Ya autenticado, deja pasar a app.js
+
+          e.stopImmediatePropagation();
+          e.preventDefault();
+
+          waitingForAdminAuth = true;
+          if (pwModalVisual) pwModalVisual.textContent = "👑";
+          if (pwModalTitle) pwModalTitle.textContent = "Acceso exclusivo — Profe Kenneth";
+          if (pwModalDesc) pwModalDesc.textContent = "Ingresa la contraseña de administrador para entrar.";
+          if (pwError) {
+            pwError.textContent = "Contraseña incorrecta. Acceso denegado.";
+            pwError.classList.add("hidden");
+          }
+          if (inputPassword) inputPassword.value = "";
+          if (modalPassword) modalPassword.classList.remove("hidden");
+          if (inputPassword) setTimeout(() => inputPassword.focus(), 50);
+        }, true);
+      }
+
+      // Interceptar en fase de captura el envío del formulario de contraseña
+      if (formPassword) {
+        formPassword.addEventListener("submit", function (e) {
+          if (!waitingForAdminAuth) return; // Es una contraseña de escuela, deja pasar a app.js
+
+          e.stopImmediatePropagation();
+          e.preventDefault();
+
+          const val = inputPassword ? inputPassword.value.trim() : "";
+          if (val === ADMIN_PASS) {
+            adminUnlocked = true;
+            waitingForAdminAuth = false;
+
+            const hintEl = document.getElementById("admin-passwords-hint");
+            if (hintEl) {
+              hintEl.innerHTML = "Contraseñas de alumnos: <code>ALUMNO2</code> · <code>Secundaria5</code> · <code>SEKKAN</code>";
+            }
+
+            if (modalPassword) modalPassword.classList.add("hidden");
+            if (btnAdminPortal) btnAdminPortal.click(); // Ejecuta la apertura original en app.js
+          } else {
+            if (pwError) {
+              pwError.textContent = "Contraseña incorrecta. Acceso denegado.";
+              pwError.classList.remove("hidden");
+            }
+            if (inputPassword) inputPassword.select();
+          }
+        }, true);
+      }
+
+      // Al cerrar sesión del Modo Profe, volver a requerir la contraseña
+      if (btnAdminLogout) {
+        btnAdminLogout.addEventListener("click", function () {
+          adminUnlocked = false;
+          waitingForAdminAuth = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
